@@ -3,7 +3,7 @@ export default function Home() {
     <main className="min-h-screen bg-black text-white p-10">
       <section className="flex flex-col items-center justify-center h-screen text-center">
         <h1 className="text-6xl font-bold">
-          Hi, I'm Gay
+          Hi, I'm Abhinav
         </h1>
 
         <p className="mt-6 text-xl text-gray-400">
