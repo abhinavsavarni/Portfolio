@@ -1,9 +1,43 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+
 export default function Home() {
+
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+
+  }, []);
   return (
     <main className="relative min-h-screen overflow-hidden">
 
       {/* NAVBAR */}
-      <nav className="fixed top-0 left-0 w-full z-[1000] border-b border-white/10 bg-[#0f172ab3] backdrop-blur-md">
+      <nav
+  className={`
+    fixed top-0 left-0 w-full
+    z-[1000]
+
+    transition-all duration-500
+
+    ${
+      scrolled
+        ? "border-b border-white/10 bg-[#0f172ab3] backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.25)]"
+        : "bg-transparent"
+    }
+  `}
+>
 
         <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-5">
 
@@ -123,7 +157,7 @@ export default function Home() {
           <div className="relative flex items-center justify-center">
 
             {/* PROJECT CARD 1 */}
-            <div className="absolute left-10 top-16 w-[260px] rounded-3xl border border-white/10 bg-[#1e293b]/70 p-6 backdrop-blur-xl">
+            <div className="float-card-1 absolute left-10 top-16 w-[260px] rounded-3xl border border-white/10 bg-[#1e293b]/70 p-6 backdrop-blur-xl">
 
               <p className="text-sm text-blue-400">
                 FEATURED PROJECT
@@ -141,7 +175,7 @@ export default function Home() {
             </div>
 
             {/* PROJECT CARD 2 */}
-            <div className="absolute right-10 bottom-20 w-[240px] rounded-3xl border border-white/10 bg-[#1e293b]/70 p-6 backdrop-blur-xl">
+            <div className="float-card-2 absolute right-10 bottom-20 w-[240px] rounded-3xl border border-white/10 bg-[#1e293b]/70 p-6 backdrop-blur-xl">
 
               <p className="text-sm text-emerald-400">
                 FULLSTACK

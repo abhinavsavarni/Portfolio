@@ -92,3 +92,26 @@ body::after {
     transform: translate(0px, 0px);
   }
 }
+/* Floating Project Cards */
+
+@keyframes floatCard {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float-card-1 {
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+.float-card-2 {
+  animation: floatCard 8s ease-in-out infinite;
+}
